@@ -5,6 +5,7 @@ import {COPY, STORIES, direction} from './directions.js';
 import {dropTarget, isDrag} from './drag.js';
 import {GameFeedback, moveCue, sceneCues} from './feedback.js';
 import {pourLevel} from './juice-pour.js';
+import {finishLaunch, loadLaunchScene, setLaunchProgress, showLaunchError} from '../../../shared/launch.js';
 
 const root = document.querySelector('#measure');
 const controls = document.querySelector('#controls');
@@ -296,12 +297,22 @@ class MeasureGame {
 }
 
 try {
-  const game = new MeasureGame(await loadArt());
-  if(new URLSearchParams(location.search).has('debug'))window.__MEASURE_GAME=game;
+  setLaunchProgress(10);
+  const art = await loadArt((loaded,total)=>setLaunchProgress(10+76*loaded/total));
+  await loadLaunchScene(root, [], 86);
+  finishLaunch(() => {
+    const game = new MeasureGame(art);
+    root.inert = false;
+    game.feedback.unlock();
+    if(new URLSearchParams(location.search).has('debug'))window.__MEASURE_GAME=game;
+  });
 }catch(error){
   console.error(error);
-  const button=document.createElement('button');
-  button.type='button';button.className='retry';button.setAttribute('aria-label','Reload the game');
-  button.onclick=()=>location.reload();
-  controls.append(button);
+  if (!showLaunchError()) {
+    root.inert=false;
+    const button=document.createElement('button');
+    button.type='button';button.className='retry';button.setAttribute('aria-label','Reload the game');
+    button.onclick=()=>location.reload();
+    controls.append(button);
+  }
 }

@@ -6,9 +6,25 @@
   <meta name="theme-color" content="#f5d794">
   <title>Measure &amp; Compare</title>
   <link rel="stylesheet" href="./measure.css">
+  <link rel="stylesheet" href="../../shared/launch.css">
 </head>
 <body>
-  <main id="measure" aria-label="Build, Balance and Pour">
+  <section class="game-launch game-launch--measure game-launch--portrait" aria-label="Measure &amp; Compare loading screen">
+    <img class="launch-backdrop" src="./assets/measure-opening.png" alt="" fetchpriority="high" draggable="false">
+    <h1 class="launch-title"><img src="./assets/measure-title.png" alt="Measure &amp; Compare" draggable="false"></h1>
+    <div class="launch-actions">
+      <div class="launch-loading">
+        <p class="launch-label" role="status">Loading…</p>
+        <div class="launch-track">
+          <progress class="launch-meter" max="100" value="0" aria-label="Loading game"></progress>
+          <span class="launch-percent" aria-hidden="true">0%</span>
+        </div>
+      </div>
+      <button type="button" class="launch-play" aria-label="Play" hidden><img src="./assets/menu-play-gloss.png" alt="" draggable="false"></button>
+      <button type="button" class="launch-retry" hidden>Try again</button>
+    </div>
+  </section>
+  <main id="measure" inert aria-label="Build, Balance and Pour">
     <canvas width="1440" height="2160" role="img" aria-label="Illustrated measurement workbench"></canvas>
     <div id="controls" aria-label="Game controls"></div>
     <p id="updates" class="sr" role="status" aria-live="polite"></p>

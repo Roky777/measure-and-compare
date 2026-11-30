@@ -21,8 +21,13 @@ async function loadFrame(name) {
   return [image,0,0,image.width,image.height];
 }
 
-export async function loadArt() {
-  const art=Object.fromEntries(await Promise.all(FILES.map(async name=>[name,await loadFrame(name)])));
+export async function loadArt(onProgress = () => {}) {
+  let loaded=0;
+  const art=Object.fromEntries(await Promise.all(FILES.map(async name=>{
+    const frame=await loadFrame(name);
+    onProgress(++loaded,FILES.length);
+    return [name,frame];
+  })));
   for (const [atlas, frames] of Object.entries({...ATLASES,'play-captions':CAPTION_FRAMES})) {
     for (const [name, rect] of Object.entries(frames)) art[name] = [art[atlas][0], ...rect];
   }
