@@ -1,0 +1,254 @@
+{
+  "cover": {
+    "url": "./assets/cover.png"
+  },
+  "square": {
+    "url": "./assets/square.png"
+  },
+  "plank": {
+    "url": "./assets/plank.png"
+  },
+  "block": {
+    "url": "./assets/block.png"
+  },
+  "trolley": {
+    "url": "./assets/trolley.png"
+  },
+  "post": {
+    "url": "./assets/post.png"
+  },
+  "parcel": {
+    "url": "./assets/parcel.png"
+  },
+  "weight": {
+    "url": "./assets/weight.png"
+  },
+  "large-parcel": {
+    "url": "./assets/large-parcel.png"
+  },
+  "stone": {
+    "url": "./assets/stone.png"
+  },
+  "scoop": {
+    "url": "./assets/scoop.png"
+  },
+  "orange": {
+    "url": "./assets/orange.png"
+  },
+  "carafe": {
+    "url": "./assets/carafe.png"
+  },
+  "pitcher": {
+    "url": "./assets/pitcher.png"
+  },
+  "hand": {
+    "url": "./assets/hand.png"
+  },
+  "scale-stand": {
+    "url": "./assets/scale-stand.png"
+  },
+  "scale-pan": {
+    "url": "./assets/scale-pan.png"
+  },
+  "ruler-body": {
+    "url": "./assets/ruler-body.png"
+  },
+  "ui-png": {
+    "url": "./assets/ui-png.png"
+  },
+  "equipment-png": {
+    "url": "./assets/equipment-png.png"
+  },
+  "vessels-png": {
+    "url": "./assets/vessels-png.png"
+  },
+  "focus": {
+    "url": "./assets/focus.png"
+  },
+  "retry": {
+    "url": "./assets/retry.png"
+  },
+  "square-soft": {
+    "url": "./assets/square-soft.png"
+  },
+  "finish-ramp": {
+    "url": "./assets/finish-ramp.png"
+  },
+  "finish-lift": {
+    "url": "./assets/finish-lift.png"
+  },
+  "finish-sign": {
+    "url": "./assets/finish-sign.png"
+  },
+  "finish-juice": {
+    "url": "./assets/finish-juice.png"
+  },
+  "finish-lift-stone": {
+    "url": "./assets/finish-lift-stone.png"
+  },
+  "menu-town": {
+    "url": "./assets/menu-town.png"
+  },
+  "menu-card-ramp": {
+    "url": "./assets/menu-card-ramp.png"
+  },
+  "menu-card-balance": {
+    "url": "./assets/menu-card-balance.png"
+  },
+  "menu-card-juice": {
+    "url": "./assets/menu-card-juice.png"
+  },
+  "menu-quiet-town": {
+    "url": "./assets/menu-quiet-town.png"
+  },
+  "menu-panel": {
+    "url": "./assets/menu-panel.png"
+  },
+  "menu-painted-card": {
+    "url": "./assets/menu-painted-card.png"
+  },
+  "menu-light-card": {
+    "url": "./assets/menu-light-card.png"
+  },
+  "menu-caramel-card": {
+    "url": "./assets/menu-caramel-card.png"
+  },
+  "menu-painted-town": {
+    "url": "./assets/menu-painted-town.png"
+  },
+  "menu-play": {
+    "url": "./assets/menu-play.png"
+  },
+  "menu-play-gloss": {
+    "url": "./assets/menu-play-gloss.png"
+  },
+  "menu-star": {
+    "url": "./assets/menu-star.png"
+  },
+  "sound-gloss": {
+    "url": "./assets/sound-gloss.png"
+  },
+  "sound-muted-gloss": {
+    "url": "./assets/sound-muted-gloss.png"
+  },
+  "menu-vignette-ramp": {
+    "url": "./assets/menu-vignette-ramp.png"
+  },
+  "menu-vignette-balance": {
+    "url": "./assets/menu-vignette-balance.png"
+  },
+  "menu-vignette-juice": {
+    "url": "./assets/menu-vignette-juice.png"
+  },
+  "play-surface": {
+    "url": "./assets/play-surface.png"
+  },
+  "play-button-face": {
+    "url": "./assets/play-button-face.png"
+  },
+  "play-green-face": {
+    "url": "./assets/play-green-face.png"
+  },
+  "play-captions": {
+    "url": "./assets/play-captions.png"
+  },
+  "play-channel": {
+    "url": "./assets/play-channel.png"
+  },
+  "board-short": {
+    "url": "./assets/board-short.png"
+  },
+  "board-long": {
+    "url": "./assets/board-long.png"
+  },
+  "board-metre": {
+    "url": "./assets/board-metre.png"
+  },
+  "board-two-metres": {
+    "url": "./assets/board-two-metres.png"
+  },
+  "board-sign": {
+    "url": "./assets/board-sign.png"
+  },
+  "board-strip": {
+    "url": "./assets/board-strip.png"
+  },
+  "bridge-gap": {
+    "url": "./assets/bridge-gap.png"
+  },
+  "job-sign": {
+    "url": "./assets/job-sign.png"
+  },
+  "bridge-side-banks": {
+    "url": "./assets/bridge-side-banks.png"
+  },
+  "bridge-side-short": {
+    "url": "./assets/bridge-side-short.png"
+  },
+  "bridge-car": {
+    "url": "./assets/bridge-car.png"
+  },
+  "bridge-deck": {
+    "url": "./assets/bridge-deck.png"
+  },
+  "bridge-brake-dust": {
+    "url": "./assets/bridge-brake-dust.png"
+  },
+  "estimate-face": {
+    "url": "./assets/estimate-face.png"
+  },
+  "jug-choice-face": {
+    "url": "./assets/jug-choice-face.png"
+  },
+  "story-lift-dock": {
+    "url": "./assets/story-lift-dock.png"
+  },
+  "story-lift-platform": {
+    "url": "./assets/story-lift-platform.png"
+  },
+  "story-juice-stall": {
+    "url": "./assets/story-juice-stall.png"
+  },
+  "orange-sign": {
+    "url": "./assets/orange-sign.png"
+  },
+  "ramp-stream-banks": {
+    "url": "./assets/ramp-stream-banks.png"
+  },
+  "orange-crate": {
+    "url": "./assets/orange-crate.png"
+  },
+  "board-stream-strip": {
+    "url": "./assets/board-stream-strip.png"
+  },
+  "delivery-van": {
+    "url": "./assets/delivery-van.png"
+  },
+  "ruler-maple": {
+    "url": "./assets/ruler-maple.png"
+  },
+  "ruler-maple-short": {
+    "url": "./assets/ruler-maple-short.png"
+  },
+  "ramp-juice-kiosk": {
+    "url": "./assets/ramp-juice-kiosk.png"
+  },
+  "menu-story-ramp": {
+    "url": "./assets/menu-story-ramp.png"
+  },
+  "menu-story-balance": {
+    "url": "./assets/menu-story-balance.png"
+  },
+  "menu-story-juice": {
+    "url": "./assets/menu-story-juice.png"
+  },
+  "upstairs-shopkeeper": {
+    "url": "./assets/upstairs-shopkeeper.png"
+  },
+  "juice-customers": {
+    "url": "./assets/juice-customers.png"
+  },
+  "plaza-breeze": {
+    "url": "./assets/audio/plaza-breeze.mp3"
+  }
+}
