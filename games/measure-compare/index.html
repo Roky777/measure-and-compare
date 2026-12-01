@@ -5,22 +5,23 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f5d794">
   <title>Measure &amp; Compare</title>
-  <link rel="stylesheet" href="./measure.css">
-  <link rel="stylesheet" href="../../shared/launch.css">
+  <link rel="stylesheet" href="./measure.css?launch=2">
+  <link rel="stylesheet" href="../../shared/launch.css?v=2">
 </head>
 <body>
   <section class="game-launch game-launch--measure game-launch--portrait" aria-label="Measure &amp; Compare loading screen">
-    <img class="launch-backdrop" src="./assets/measure-opening.png" alt="" fetchpriority="high" draggable="false">
-    <h1 class="launch-title"><img src="./assets/measure-title.png" alt="Measure &amp; Compare" draggable="false"></h1>
+    <img class="launch-backdrop" src="./assets/measure-opening.webp" alt="" fetchpriority="high" draggable="false">
+    <h1 class="launch-title"><img src="./assets/measure-title.webp" alt="Measure &amp; Compare" draggable="false"></h1>
     <div class="launch-actions">
       <div class="launch-loading">
         <p class="launch-label" role="status">Loading…</p>
         <div class="launch-track">
+          <span class="launch-fill" aria-hidden="true"></span>
           <progress class="launch-meter" max="100" value="0" aria-label="Loading game"></progress>
           <span class="launch-percent" aria-hidden="true">0%</span>
         </div>
       </div>
-      <button type="button" class="launch-play" aria-label="Play" hidden><img src="./assets/menu-play-gloss.png" alt="" draggable="false"></button>
+      <button type="button" class="launch-play" aria-label="Play" hidden><img src="./assets/menu-play-gloss.webp" alt="" draggable="false"></button>
       <button type="button" class="launch-retry" hidden>Try again</button>
     </div>
   </section>
@@ -29,6 +30,7 @@
     <div id="controls" aria-label="Game controls"></div>
     <p id="updates" class="sr" role="status" aria-live="polite"></p>
   </main>
-  <script type="module" src="./src/game.js"></script>
+  <script src="../../shared/launch-watch.js"></script>
+  <script type="module" src="./src/game.js?launch=2"></script>
 </body>
 </html>

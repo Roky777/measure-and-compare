@@ -1,5 +1,6 @@
 import {ATLASES, VESSELS} from './art-frames.js';
 import {CAPTION_FRAMES} from './caption-frames.js';
+import {decodeGameImage} from '../../../shared/launch.js?v=2';
 
 export const WIDTH = 720;
 export const HEIGHT = 1080;
@@ -15,9 +16,7 @@ const FILES = ['menu-painted-town','menu-caramel-card','menu-play-gloss','menu-s
   'orange','carafe','pitcher','hand','scale-stand','scale-pan','ruler-maple','ruler-maple-short',...Object.keys(ATLASES)];
 
 async function loadFrame(name) {
-  const image=new Image();
-  image.src=new URL('../assets/'+name+'.png',import.meta.url);
-  await image.decode();
+  const image=await decodeGameImage(new URL('../assets/'+name+'.webp',import.meta.url));
   return [image,0,0,image.width,image.height];
 }
 

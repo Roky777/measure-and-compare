@@ -1,5 +1,15 @@
 const townMusic = new URL('../assets/audio/plaza-breeze.mp3',import.meta.url);
 const musicLevel = .78;
+let musicBytes;
+
+export function prepareTownMusic(){
+  return musicBytes??=fetch(townMusic,{priority:'low'})
+    .then(response=>{
+      if(!response.ok)throw new Error('Music failed to load');
+      return response.arrayBuffer();
+    })
+    .catch(()=>{musicBytes=null;return null;});
+}
 
 // Pitches, start offsets, lengths, levels and optional ending pitches.
 const tones = {
@@ -81,12 +91,8 @@ export class GameFeedback {
     const ctx=this.context;
     if(ctx.state!=='running')ctx.resume().catch(()=>{});
     if(!this.musicBuffer&&!this.musicLoading){
-      this.musicLoading=fetch(townMusic)
-        .then(response=>{
-          if(!response.ok)throw new Error('Music failed to load');
-          return response.arrayBuffer();
-        })
-        .then(bytes=>ctx.decodeAudioData(bytes))
+      this.musicLoading=prepareTownMusic()
+        .then(bytes=>bytes?ctx.decodeAudioData(bytes):null)
         .then(buffer=>{this.musicBuffer=buffer;this.startMusic();})
         .catch(()=>{})
         .finally(()=>{this.musicLoading=null;});

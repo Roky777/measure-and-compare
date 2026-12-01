@@ -1,17 +1,19 @@
-import {Brush, WIDTH, loadArt} from './art.js';
+import {Brush, WIDTH, loadArt} from './art.js?launch=2';
 import {JOBS, newJob, playMove, readProgress, recordJob, measuredValue, cups} from './state.js';
 import {STORY_INTRO_MS, currentTilt, draw} from './view.js';
 import {COPY, STORIES, direction} from './directions.js';
 import {dropTarget, isDrag} from './drag.js';
-import {GameFeedback, moveCue, sceneCues} from './feedback.js';
+import {GameFeedback, moveCue, prepareTownMusic, sceneCues} from './feedback.js?launch=2';
 import {pourLevel} from './juice-pour.js';
-import {finishLaunch, loadLaunchScene, setLaunchProgress, showLaunchError} from '../../../shared/launch.js';
+import {finishLaunch, loadLaunchScene, setLaunchProgress, showLaunchError} from '../../../shared/launch.js?v=2';
 
 const root = document.querySelector('#measure');
 const controls = document.querySelector('#controls');
 const updates = document.querySelector('#updates');
 const storage = {
-  getItem(key) { return globalThis.localStorage.getItem(key); },
+  getItem(key) {
+    try { return globalThis.localStorage.getItem(key); } catch { return null; }
+  },
   setItem(key, value) {
     try { globalThis.localStorage.setItem(key, value); } catch {}
   }
@@ -62,7 +64,6 @@ class MeasureGame {
       this.syncButtons(draw(this));
       requestAnimationFrame(this.frame);
     };
-    requestAnimationFrame(this.frame);
   }
 
   resize() {
@@ -298,12 +299,14 @@ class MeasureGame {
 
 try {
   setLaunchProgress(10);
+  if(storage.getItem('measure-compare:muted')!=='true')void prepareTownMusic();
   const art = await loadArt((loaded,total)=>setLaunchProgress(10+76*loaded/total));
-  await loadLaunchScene(root, [], 86);
+  const game = new MeasureGame(art);
+  await loadLaunchScene(root, ['./assets/focus.png'], 86);
   finishLaunch(() => {
-    const game = new MeasureGame(art);
     root.inert = false;
     game.feedback.unlock();
+    requestAnimationFrame(game.frame);
     if(new URLSearchParams(location.search).has('debug'))window.__MEASURE_GAME=game;
   });
 }catch(error){

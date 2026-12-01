@@ -1,7 +1,7 @@
 :root { color-scheme:light; background:#f5d794; }
 * { box-sizing:border-box; }
 body { margin:0; height:100dvh; display:grid; place-items:center; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); overflow:hidden; overscroll-behavior:none; }
-#measure { position:relative; width:min(100%, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .82)); height:100%; isolation:isolate; touch-action:none; user-select:none; background:url("./assets/menu-painted-town.png") center top/cover; overflow:hidden; }
+#measure { position:relative; width:min(100%, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .82)); height:100%; isolation:isolate; touch-action:none; user-select:none; background:url("./assets/menu-painted-town.webp") center top/cover; overflow:hidden; }
 canvas,#controls { position:absolute; inset:0; width:100%; height:100%; touch-action:none; }
 #controls button { position:absolute; border:0; padding:0; background:transparent; border-radius:15%; cursor:pointer; touch-action:none; -webkit-tap-highlight-color:transparent; }
 #controls button:focus-visible { outline:0; background-image:url('./assets/focus.png'); background-size:100% 100%; }
