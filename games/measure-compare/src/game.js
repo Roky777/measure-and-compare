@@ -1,3 +1,4 @@
+import {coachHand, createCoach} from '../../../shared/coach.js';
 import {Brush, WIDTH, loadArt} from './art.js?launch=2';
 import {JOBS, newJob, playMove, readProgress, recordJob, measuredValue, cups} from './state.js';
 import {STORY_INTRO_MS, currentTilt, draw} from './view.js';
@@ -18,10 +19,16 @@ const storage = {
     try { globalThis.localStorage.setItem(key, value); } catch {}
   }
 };
+const stationLessons = {
+  ramp: {phase:'measure', actions:['ruler','slot'], pick:'Pick up a measuring piece.', drop:'Put it on the marked spot.'},
+  balance: {phase:'compare', actions:['load'], pick:'Pick up a parcel.', drop:'Put it on its pan.'},
+  juice: {phase:'measure', actions:['pour'], pick:'Pick up the scoop.', drop:'Tap a jug to pour.'}
+};
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 class MeasureGame {
   constructor(art) {
+    this.coach = createCoach('measure');
     this.canvas = root.querySelector('canvas');
     this.b = new Brush(this.canvas.getContext('2d'), art);
     this.progress = readProgress(storage);
@@ -155,6 +162,16 @@ class MeasureGame {
     if(this.pointer?.id===e.pointerId)this.pointer=null;
   }
 
+  teachMove(hits) {
+    const s=this.s, lesson=stationLessons[s?.station];
+    if(!lesson||s.phase!==lesson.phase||this.sceneUntil||this.help||this.pointer?.dragging||
+      this.coach.done(s.station))return this.coach.hide();
+    const drop=hits.find(hit=>hit.autoSource&&lesson.actions.includes(hit.action.type)&&
+      (!this.selected||this.selected.key===hit.autoSource));
+    const key=this.selected?drop?.key:drop?.autoSource;
+    this.coach.show(s.station,this.buttons.get(key),this.selected?lesson.drop:lesson.pick);
+  }
+
   syncButtons(hits) {
     const {width,height}=this.viewport;
     const active=new Set();
@@ -188,6 +205,7 @@ class MeasureGame {
     for(const [key,button] of this.buttons){
       if(!active.has(key)){button.remove();this.buttons.delete(key);}
     }
+    this.teachMove(hits);
     if(this.nextFocus){
       const h=hits.find(hit=>hit.suggested)||hits.find(hit=>!['home','sound','hint'].includes(hit.key));
       if(h){this.buttons.get(h.key).focus({preventScroll:true});this.nextFocus=false;}
@@ -263,6 +281,8 @@ class MeasureGame {
       }
       return;
     }
+    const lesson=stationLessons[s.station];
+    if(before===lesson.phase&&lesson.actions.includes(type))this.coach.complete(s.station);
     this.feedbackUntil=0;
     if(automatic&&type!=='pour')this.autoMove={from:automatic,to:hit,at:this.time};
     if(type==='pour'){
@@ -302,7 +322,7 @@ try {
   if(storage.getItem('measure-compare:muted')!=='true')void prepareTownMusic();
   const art = await loadArt((loaded,total)=>setLaunchProgress(10+76*loaded/total));
   const game = new MeasureGame(art);
-  await loadLaunchScene(root, ['./assets/focus.png'], 86);
+  await loadLaunchScene(root, [coachHand, './assets/focus.png'], 86);
   finishLaunch(() => {
     root.inert = false;
     game.feedback.unlock();
