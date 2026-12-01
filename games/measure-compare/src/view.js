@@ -153,7 +153,9 @@ const bridgeWidth=1180;
 function sideCrossing(b,x,groundY,width,{short=false,stream=false,approach,across}={}){
   const land=stream?'ramp-stream-banks':short?'bridge-side-short':'bridge-side-banks';
   const scale=width/bridgeWidth;
-  const landWidth=b.art[land][3]*scale, landHeight=b.art[land][4]*scale;
+  // The bank edges are authored in the original illustration's coordinates.
+  const landWidth=(short&&!stream?1018:1180)*scale;
+  const landHeight=landWidth*b.art[land][4]/b.art[land][3];
   const landX=x-landWidth/2;
   const left=landX+(stream?291:348)*scale, right=landX+(stream?888:short?670:832)*scale;
   b.sprite(land,x,groundY+landHeight*(stream?.26:.22),landWidth,landHeight);

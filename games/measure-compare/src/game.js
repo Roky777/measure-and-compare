@@ -1,7 +1,7 @@
-import {coachHand, createCoach} from '../../../shared/coach.js';
+import {coachHand, createCoach} from '../../../shared/coach.js?v=2';
 import {Brush, WIDTH, loadArt} from './art.js?launch=3';
 import {JOBS, newJob, playMove, readProgress, recordJob, measuredValue, cups} from './state.js';
-import {STORY_INTRO_MS, currentTilt, draw} from './view.js';
+import {STORY_INTRO_MS, currentTilt, draw} from './view.js?guide=2';
 import {COPY, STORIES, direction} from './directions.js';
 import {dropTarget, isDrag} from './drag.js';
 import {GameFeedback, moveCue, prepareTownMusic, sceneCues} from './feedback.js?launch=2';
@@ -164,8 +164,19 @@ class MeasureGame {
 
   teachMove(hits) {
     const s=this.s, lesson=stationLessons[s?.station];
-    if(!lesson||s.phase!==lesson.phase||this.sceneUntil||this.help||this.pointer?.dragging||
-      this.coach.done(s.station))return this.coach.hide();
+    if(!lesson||this.sceneUntil||this.help||this.pointer?.dragging)return this.coach.hide();
+    if(s.phase==='estimate'){
+      const guess=hits.filter(hit=>hit.action.type==='estimate');
+      return this.coach.show('estimate',this.buttons.get(guess[Math.floor(guess.length/2)]?.key),
+        'Tap any guess. Then we’ll measure!',false);
+    }
+    if(s.station==='ramp'&&s.phase==='apply'){
+      const target=this.selected?hits.find(hit=>hit.action.type==='fit'):
+        hits.find(hit=>hit.role==='source');
+      return this.coach.show('fit-board',this.buttons.get(target?.key),
+        this.selected?'Tap the gap or drag the piece there.':'Pick a piece that fits the gap.',Boolean(this.selected));
+    }
+    if(s.phase!==lesson.phase||this.coach.done(s.station))return this.coach.hide();
     const drop=hits.find(hit=>hit.autoSource&&lesson.actions.includes(hit.action.type)&&
       (!this.selected||this.selected.key===hit.autoSource));
     const key=this.selected?drop?.key:drop?.autoSource;
@@ -283,6 +294,8 @@ class MeasureGame {
     }
     const lesson=stationLessons[s.station];
     if(before===lesson.phase&&lesson.actions.includes(type))this.coach.complete(s.station);
+    if(type==='estimate')this.coach.complete('estimate');
+    if(type==='fit'&&before==='apply')this.coach.complete('fit-board');
     this.feedbackUntil=0;
     if(automatic&&type!=='pour')this.autoMove={from:automatic,to:hit,at:this.time};
     if(type==='pour'){
