@@ -1,12 +1,12 @@
 import {coachHand, createCoach} from '../../../shared/coach.js';
-import {Brush, WIDTH, loadArt} from './art.js?launch=2';
+import {Brush, WIDTH, loadArt} from './art.js?launch=3';
 import {JOBS, newJob, playMove, readProgress, recordJob, measuredValue, cups} from './state.js';
 import {STORY_INTRO_MS, currentTilt, draw} from './view.js';
 import {COPY, STORIES, direction} from './directions.js';
 import {dropTarget, isDrag} from './drag.js';
 import {GameFeedback, moveCue, prepareTownMusic, sceneCues} from './feedback.js?launch=2';
 import {pourLevel} from './juice-pour.js';
-import {finishLaunch, loadLaunchScene, setLaunchProgress, showLaunchError} from '../../../shared/launch.js?v=2';
+import {finishLaunch, loadLaunchScene, setLaunchProgress, showLaunchError} from '../../../shared/launch.js?v=3';
 
 const root = document.querySelector('#measure');
 const controls = document.querySelector('#controls');
@@ -319,10 +319,10 @@ class MeasureGame {
 
 try {
   setLaunchProgress(10);
-  if(storage.getItem('measure-compare:muted')!=='true')void prepareTownMusic();
   const art = await loadArt((loaded,total)=>setLaunchProgress(10+76*loaded/total));
   const game = new MeasureGame(art);
-  await loadLaunchScene(root, [coachHand, './assets/focus.png'], 86);
+  await loadLaunchScene(root, [coachHand, './assets/menu-play-gloss.webp'], 86, [], false);
+  if (!game.muted) void prepareTownMusic();
   finishLaunch(() => {
     root.inert = false;
     game.feedback.unlock();

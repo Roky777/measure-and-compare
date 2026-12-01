@@ -1,6 +1,6 @@
 import {ATLASES, VESSELS} from './art-frames.js';
 import {CAPTION_FRAMES} from './caption-frames.js';
-import {decodeGameImage} from '../../../shared/launch.js?v=2';
+import {decodeGameImage} from '../../../shared/launch.js?v=3';
 
 export const WIDTH = 720;
 export const HEIGHT = 1080;
